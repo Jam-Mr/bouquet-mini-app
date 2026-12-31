@@ -6,16 +6,16 @@
   const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));
   const inner=new URLSearchParams(h.get('tgWebAppData')||q.get('tgWebAppData')||'');
   const variant=q.get('tgWebAppStartParam')||h.get('tgWebAppStartParam')||inner.get('start_param')||q.get('startapp');
-  if(variant==='lilies') location.replace(new URL('lilies.html',location.href).href);
+  if(variant==='roses') location.replace(new URL('roses.html',location.href).href);
 })();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050507">
-<title>Roses for you</title>
+<title>Lilies for you</title>
 <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050507}canvas{display:block;width:100%;height:100%}</style>
 </head>
-<body><canvas id="c" role="img" aria-label="Nine pink and crimson roses made of shimmering letters, tied with a satin bow."></canvas>
+<body><canvas id="c" role="img" aria-label="A bouquet of pink Oriental lilies made of shimmering Cyrillic letters, tied with a satin bow."></canvas>
 <script>
 const c=document.querySelector('#c'),g=c.getContext('2d'),src=document.createElement('canvas');
 src.width=720;src.height=960;
@@ -32,7 +32,7 @@ function shade(x,y,u,v,...cols){
 function line(x,y,u,v,w,col){
   p.beginPath();p.moveTo(x,y);p.lineTo(u,v);p.lineWidth=w;p.strokeStyle=col;p.stroke();
 }
-function leaf(x,y,a,len,w){
+function leaf(x,y,a,len,w){ w*=.61;
   p.save();p.translate(x,y);p.rotate(a);
   p.beginPath();p.moveTo(0,0);
   p.bezierCurveTo(len*.3,-w,len*.68,-w,len,0);
@@ -48,10 +48,9 @@ function leaf(x,y,a,len,w){
 }
 // Each cut stem passes through the tie and continues to its own blossom.
 const roses=[
- [349,153,105,349,0,374,928],[191,221,100,5,1,419,910],[516,208,102,335,1,307,914],
- [111,364,85,348,0,443,873],[598,344,83,6,1,287,891],
- [439,333,115,356,0,348,889],[277,344,113,339,1,396,901],
- [204,485,96,351,0,388,918],[411,492,113,349,1,323,931]
+ [350,150,101,349,1,374,928],[180,241,109,5,1,419,910],[533,235,109,335,0,307,914],
+ [108,382,88,348,1,443,873],[603,379,88,6,0,287,891],
+ [351,363,116,356,0,348,889],[226,515,105,339,1,396,901],[454,519,113,349,1,323,931]
 ];
 const cx=360,cy=709;
 for(let [x,y,r,h,l,ex,ey] of roses){
@@ -91,32 +90,48 @@ function sprig(x,y,tx,ty){
 for(let s of [[236,256,183,118],[159,360,80,250],[397,262,465,137],[558,358,632,245],
  [484,494,606,458],[246,553,125,515],[369,554,302,457],[341,286,295,218]])sprig(...s);
 function rose(x,y,r,h,blush){
-  p.save();p.translate(x,y);p.rotate(rnd()*tau);
-  p.scale(r/100,r/100*(.89+.11*rnd()));
-  p.beginPath();p.arc(0,0,82,0,tau);p.fillStyle='#550b27';p.fill();
-  for(let [ring,n] of [[102,7],[82,6],[62,5],[44,4],[30,4],[18,3]]){
-    for(let j=0;j<n;j++){
-      p.save();p.rotate(tau*j/n+ring*.129+rnd()*.16);
-      const w=ring*(.75+(.08*rnd())+(7-n)*.081),t=ring*(.94+rnd()*.09);
-      let grad=shade(0,0,0,-t,'#400721',
-        'hsl('+h+',86%,'+(25+blush*9)+'%)',
-        'hsl('+(h+2)+',90%,'+(41+blush*13)+'%)',
-        'hsl('+(h+5)+',97%,'+(59+blush*12)+'%)',
-        'hsl('+(h+10)+',100%,'+(82+blush*10)+'%)');
-      p.beginPath();p.moveTo(-w*.7,-t*.23);
-      p.bezierCurveTo(-w*1.1,-t*.62,-w*.6,-t*.97,-w*.16,-t*.96);
-      p.bezierCurveTo(w*.34,-t*1.06,w*.86,-t*.9,w*.8,-t*.6);
-      p.bezierCurveTo(w*.7,-t*.25,w*.3,-t*.08,-w*.09,t*.07);
-      p.bezierCurveTo(w*.3,-t*.7,-w*.36,-t*.61,-w*.7,-t*.23);
-      p.fillStyle=grad;p.fill();
-      p.beginPath();p.moveTo(-w*.8,-t*.55);
-      p.bezierCurveTo(-w*.58,-t*1.14,w*.19,-t*.99,w*.55,-t*.9);
-      p.strokeStyle=blush?'#ffe2df':'#ff889d';p.lineWidth=3.7;p.stroke();
-      p.restore();
+  p.save();p.translate(x,y);p.rotate((rnd()-.5)*.9);
+  p.scale(r/100,r/100*(.84+.15*rnd()));
+  // Three outer sepals and three broad inner petals of an Oriental lily.
+  function petal(a,inner){
+    p.save();p.rotate(a);
+    let t=inner?100:108,w=inner?37:30;
+    p.beginPath();p.moveTo(-10,8);
+    p.bezierCurveTo(-w*.76,-19,-w*1.29,-52,-w*.65,-75);
+    p.bezierCurveTo(-w*.31,-93,-5,-t,4,-t-5);
+    p.bezierCurveTo(12,-t*.79,w*.93,-t*.71,w*.89,-t*.48);
+    p.bezierCurveTo(w*.72,-t*.19,14,0,0,8);p.closePath();
+    p.fillStyle=shade(0,9,0,-t,'#6e243d','#a92660','#ed4b91',blush?'#f889b8':'#f5a4c4','#ffe7f3');p.fill();
+    p.save();p.clip();
+    let highlight=shade(-w,-40,w,-40,'#fff5ef','#f5b4d0','#e85b98','#ffd4e5','#fff5f3');
+    p.globalAlpha=.30;p.fillStyle=highlight;p.fillRect(-w*1.4,-t-8,w*2.8,t+20);p.globalAlpha=1;
+    p.beginPath();p.moveTo(0,2);p.bezierCurveTo(-7,-35,9,-73,4,-t+3);
+    p.lineWidth=2.2;p.strokeStyle='#e45b93';p.stroke();
+    for(let q=0;q<23;q++){
+      let yy=-(13+rnd()*48),xx=(rnd()-.5)*w*1.25*(.5+(-yy)/80);
+      p.fillStyle=q%3===0?'#9d174c':'#bb3d70';p.beginPath();p.ellipse(xx,yy,1.6+rnd()*1.8,.75+rnd(),.2,0,tau);p.fill();
     }
+    p.restore();
+    p.beginPath();p.moveTo(-10,5);p.bezierCurveTo(-w*.76,-19,-w*1.29,-52,-w*.65,-75);p.bezierCurveTo(-w*.31,-93,-5,-t,4,-t-5);
+    p.strokeStyle='#fff0f5';p.lineWidth=2.2;p.stroke();
+    p.restore();
   }
+  for(let k=0;k<3;k++)petal(tau*k/3+.15,false);
+  for(let k=0;k<3;k++)petal(tau*k/3+Math.PI/3+.15,true);
+  let center=p.createRadialGradient(0,0,2,0,0,18);
+  center.addColorStop(0,'#b3cd6a');center.addColorStop(.55,'#dbc47c');center.addColorStop(1,'#b83d69');
+  p.beginPath();p.arc(0,0,15,0,tau);p.fillStyle=center;p.fill();
+  // Long pale filaments and golden pollen anthers.
+  for(let k=0;k<6;k++){
+    let a=tau*k/6+.25, len=34+rnd()*9,dx=Math.cos(a)*len,dy=Math.sin(a)*len;
+    p.beginPath();p.moveTo(Math.cos(a)*4,Math.sin(a)*4);p.quadraticCurveTo(dx*.45-2,dy*.4-4,dx,dy);p.strokeStyle='#f8e6aa';p.lineWidth=3;p.stroke();
+    p.save();p.translate(dx,dy);p.rotate(a+Math.PI/2);p.beginPath();p.ellipse(0,0,7.8,3.6,0,0,tau);p.fillStyle=shade(-7,0,7,0,'#74402e','#c07937','#f3c166','#9d5130');p.fill();p.restore();
+  }
+  p.beginPath();p.moveTo(0,1);p.quadraticCurveTo(8,-11,11,-14);p.strokeStyle='#dbf0aa';p.lineWidth=4;p.stroke();
+  p.beginPath();p.arc(11,-14,5,0,tau);p.fillStyle='#a2c575';p.fill();
   p.restore();
 }
+
 for(const f of roses)rose(...f);
 leaf(335,580,-2.05,104,25);leaf(500,544,-.75,103,34);
 leaf(184,540,3.32,101,22);leaf(546,481,-.96,78,20);
@@ -142,31 +157,40 @@ p.fillStyle=shade(-25,0,25,0,'#870934','#fd4f7f','#ffadbd','#b80a40');p.fill();p
 const pixels=p.getImageData(0,0,720,960).data;
 const layer=document.createElement('canvas'),ink=layer.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let w,h,unit,cells=[],font,step,last=-1;
+let w,h,unit,cells=[],outline=[],font,step,last=-1;
 function setup(ctx){ctx.font='bold '+font+'px "Courier New",monospace';ctx.textAlign='center';ctx.textBaseline='middle'}
 function resize(){
   const d=Math.min(devicePixelRatio||1,3);
   w=layer.width=c.width=Math.round(innerWidth*d);
   h=layer.height=c.height=Math.round(innerHeight*d);
   unit=Math.min(w/720,h/960)*.985;
-  font=Math.max(5,8.6*unit);step=font*.69;
-  setup(ink);setup(g);seed=78;cells=[];
-  for(let y=font/2;y<960*unit;y+=font*.96)for(let x=step/2;x<720*unit;x+=step){
+  font=Math.max(4.5,7.3*unit);step=font*.68;
+  setup(ink);setup(g);seed=78;cells=[];outline=[];
+  for(let y=font/2;y<960*unit;y+=font*.96){let lo=Infinity,hi=-Infinity;for(let x=step/2;x<720*unit;x+=step){
     let i=(Math.floor(y/unit)*720+Math.floor(x/unit))*4;
     if(pixels[i+3]<100)continue;
     let col='rgb('+pixels[i]+','+pixels[i+1]+','+pixels[i+2]+')';
     let k=Math.floor(rnd()*letters.length),phase=rnd(),u=w/2+x-360*unit,v=h/2+y-480*unit;
-    if(phase<.15&&!reduced.matches)cells.push([u,v,col,k,rnd()]);
+    lo=Math.min(lo,u);hi=Math.max(hi,u);if(phase<.15&&!reduced.matches)cells.push([u,v,col,k,rnd()]);
     else{ink.fillStyle=col;ink.fillText(letters[k],u,v)}
-  }
+  } if(Number.isFinite(lo))outline.push([lo-w/2,h/2+y-480*unit-h/2],[hi-w/2,h/2+y-480*unit-h/2]); }
   last=-1;draw(0)
 }
 function draw(ms){
   let frame=Math.floor(ms/85);if(frame===last)return;last=frame;
   const t=ms*.001;
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#050507';g.fillRect(0,0,w,h);
-  const pivot=h/2+unit*228;
-  g.translate(w/2,pivot);g.rotate(reduced.matches?0:Math.sin(t*1.08)*.009);g.translate(-w/2,-pivot);
+  const a=reduced.matches?0:Math.sin(t*.75)*Math.PI/6;
+  const co=Math.cos(a),si=Math.sin(a);
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  for(const [x,y] of outline){
+    const u=x*co-y*si,v=x*si+y*co;
+    minX=Math.min(minX,u);maxX=Math.max(maxX,u);
+    minY=Math.min(minY,v);maxY=Math.max(maxY,v);
+  }
+  const fit=Math.min(1,(w-font*3)/Math.max(1,maxX-minX),(h-font*3)/Math.max(1,maxY-minY));
+  g.translate(w/2,h/2);g.scale(fit,fit);
+  g.translate(-(minX+maxX)/2,-(minY+maxY)/2);g.rotate(a);g.translate(-w/2,-h/2);
   g.drawImage(layer,0,0);
   for(let [x,y,col,k,phase] of cells){
     g.fillStyle=col;g.globalAlpha=.72+.28*Math.sin(phase*11+t*1.9)**2;
