@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+(() => {
+  const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));
+  const inner=new URLSearchParams(h.get('tgWebAppData')||q.get('tgWebAppData')||'');
+  const variant=q.get('tgWebAppStartParam')||h.get('tgWebAppStartParam')||inner.get('start_param')||q.get('startapp');
+  if(variant==='lilies') location.replace(new URL('lilies.html',location.href).href);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050507">
